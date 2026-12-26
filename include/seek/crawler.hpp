@@ -15,7 +15,7 @@ inline bool indexable(const std::filesystem::path& p) {
 inline bool ignored(const std::filesystem::path& p) {
     auto n = p.filename().string();
     return n == ".git" || n == "node_modules" || n == "build" || n == ".seekidx"
-        || n == "onnxruntime_c_api.h";
+        || n.rfind("onnxruntime_", 0) == 0;
 }
 
 inline std::vector<std::filesystem::path> crawl(const std::vector<std::string>& roots) {
@@ -29,7 +29,7 @@ inline std::vector<std::filesystem::path> crawl(const std::vector<std::string>& 
             if (ec) { ec.clear(); continue; }
             const auto& p = it->path();
             if (it->is_directory(ec)) { if (ignored(p)) it.disable_recursion_pending(); continue; }
-            if (it->is_regular_file(ec) && indexable(p)) files.push_back(p);
+            if (it->is_regular_file(ec) && indexable(p) && !ignored(p)) files.push_back(p);
         }
     }
     return files;
