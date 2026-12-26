@@ -50,7 +50,8 @@ Natural-language query using the ONNX neural embedder (`bge-small-en-v1.5`, 384 
 
 The hybrid pipeline surfaces `thread_pool.hpp` as the top hit by fusing lexical rank and semantic similarity, followed immediately by downstream consumers (`chunker.hpp`, `types.hpp`, `onnx_loader.hpp`, `indexer.hpp`).
 
-<!-- DRAG DEMO SCREENSHOT HERE -->
+<img width="702" height="194" alt="image" src="https://github.com/user-attachments/assets/37d511dc-5ae1-464a-ad6c-3ed49cc889e2" />
+
 
 ---
 
@@ -61,7 +62,7 @@ Measured in **Release** mode on Windows (MinGW-w64 GCC 16.2.0, x86_64):
 | Metric | Measured Result |
 |---|---|
 | Real corpus indexed | **1,698 files · 53,929 chunks · 158,077 vocab** |
-| Query latency (50 queries) | **p50: 20.90 ms · p95: 31.42 ms · p99: 46.00 ms** |
+| Query latency (50 queries) | **p50: 19.59 ms · p95: 21.58 ms · p99: 22.15 ms** |
 | Large-corpus indexing speed | **53,929 chunks in 37.47 s (~1,440 chunks/sec, ~10.4 MB/sec)** |
 | Synthetic small-file ingest (1,000 files) | **8,301 files/sec (120.46 ms, 9.7 MB)** |
 | Automated test suite | **62 passed, 0 failed** |
@@ -73,7 +74,7 @@ Measured in **Release** mode on Windows (MinGW-w64 GCC 16.2.0, x86_64):
 ```text
 > seek_bench.exe query .seekidx.bench 50
 queries: 50 over 1698 docs, 53929 chunks
-p50 = 20.903 ms   p95 = 31.415 ms   p99 = 45.999 ms
+p50 = 19.593 ms   p95 = 21.581 ms   p99 = 22.152 ms
 ```
 
 ```text
@@ -81,7 +82,8 @@ p50 = 20.903 ms   p95 = 31.415 ms   p99 = 45.999 ms
 synth          1000     120.463 ms       9.7 MB   (8301.3 files/sec)
 ```
 
-<!-- DRAG BENCHMARK SCREENSHOT HERE -->
+<img width="704" height="38" alt="image" src="https://github.com/user-attachments/assets/d90a4882-6f0b-4c75-ab88-7eb99badf828" />
+
 
 ---
 
